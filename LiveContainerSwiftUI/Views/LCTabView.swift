@@ -50,6 +50,7 @@ struct LCTabView: View {
                 .tag(LCTabIdentifier.settings)
         }
         .tint(Color("AccentColor"))
+        .accentColor(Color("AccentColor"))
         .downloadAlert(helper: downloadHelper)
         .environmentObject(downloadHelper)
         .alert("lc.common.error".loc, isPresented: $errorShow){
