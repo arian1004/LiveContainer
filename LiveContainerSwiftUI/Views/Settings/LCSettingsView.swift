@@ -377,6 +377,7 @@ struct LCSettingsView: View {
                     }
                 }
             }
+            .tint(Color("AccentColor"))
             .navigationBarTitle("lc.tabView.settings".loc)
             .alert("lc.common.error".loc, isPresented: $errorShow){
             } message: {
