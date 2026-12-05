@@ -39,10 +39,19 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:Key string LCOpenSideStore" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
-# download SideStore
+# download the custom SideStore IPA from the SideStore Actions artifact
 cd tmp
-wget https://github.com/LiveContainer/SideStore/releases/download/nightly/SideStore.ipa
-unzip SideStore.ipa
+: "${SIDESTORE_TOKEN:?SIDESTORE_TOKEN secret is required}"
+curl -fsSL \
+  -H "Authorization: Bearer ${SIDESTORE_TOKEN}" \
+  -H "Accept: application/vnd.github+json" \
+  "https://api.github.com/repos/qb23-hub/SideStore/actions/artifacts/15940493537/zip" \
+  -o SideStore-artifact.zip
+mkdir artifact
+unzip -q SideStore-artifact.zip -d artifact
+SIDESTORE_IPA="$(find artifact -type f -name '*.ipa' -print -quit)"
+test -n "$SIDESTORE_IPA"
+unzip -q "$SIDESTORE_IPA"
 cd ..
 
 # SideStore
