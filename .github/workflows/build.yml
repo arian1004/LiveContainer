@@ -70,6 +70,8 @@ jobs:
           name: ${{ env.archive_path }}.xcarchive.tar
           path: ${{ env.archive_path }}.xcarchive.tar
       - name: Create IPA
+        env:
+          SIDESTORE_TOKEN: ${{ secrets.SIDESTORE_TOKEN }}
         run: |
           sh .github/build_github.sh
 
