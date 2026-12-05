@@ -230,7 +230,7 @@
         
         if([[LCSharedUtils appGroupID] containsString:@"AltStore"] && ![[LCSharedUtils appGroupID] isEqualToString:@"group.com.rileytestut.AltStore"]) {
             ans = AltStore;
-        } else if ([[LCSharedUtils appGroupID] containsString:@"SideStore"] && ![[LCSharedUtils appGroupID] isEqualToString:@"group.com.SideStore.SideStore"]) {
+        } else if ([[LCSharedUtils appGroupID] containsString:@"SideStore"]) {
             ans = SideStore;
         } else if (![[LCSharedUtils appGroupID] containsString:@"Unknown"] ) {
             ans = ADP;
